@@ -150,6 +150,8 @@ data:
     metadata:
       name: helper-pod
     spec:
+      securityContext:
+        runAsUser: 0
       priorityClassName: system-node-critical
       tolerations:
         - key: node.kubernetes.io/disk-pressure
@@ -159,3 +161,6 @@ data:
       - name: helper-pod
         image: busybox
         imagePullPolicy: IfNotPresent
+        securityContext:
+          privileged: true
+
